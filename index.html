@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <title>Frontend Mentor | FAQ accordion</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+
+    body{
+      background-color: hsl(275, 100%, 97%);
+      font-family: 'Work Sans', sans-serif;
+    }
+
+    .wrapper{
+      display:flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .box{
+      display:flex;
+   
+      width: 700px;
+      height: auto;
+      background-color: white;
+      border-radius: 20px;
+      flex-direction: column;
+      padding: 40px;
+    }
+
+    .title-faq {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .title {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .title h2 {
+      font-size: 18px;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    .title button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    p {
+      margin: 10px 0 20px 0;
+      line-height: 1.5;
+      color: hsl(0, 0%, 57%);
+      font-weight: 400;
+    }
+
+
+    hr {
+      height: 1px;
+      background-color: hsl(292, 42%, 14%); 
+      border: none;
+      margin: 20px 0;
+    }
+
+    .answer {
+      display: none;
+    }
+
+    .faq-item.active .answer {
+      display: block;
+    }
+
+    h1{
+      font-size: 50px;
+      padding-left: 15px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <div class="box">
+      <div class="title-faq">
+        <img src="assets/images/icon-star.svg">
+        <h1>FAQs</h1>
+      </div>
+
+      <div class="faq-item">
+        <div class="title">
+          <h2>What is Frontend Mentor, and how will it help me?</h2>
+          <button class="toggle-btn">
+            <img src="assets/images/icon-plus.svg">
+          </button>
+        </div>
+        <p class="answer">Frontend Mentor offers realistic coding challenges to help developers improve their frontend coding skills with projects in HTML, CSS, and JavaScript. It's suitable for all levels and ideal for portfolio building.</p>
+        <hr>
+      </div>
+
+      <div class="faq-item">
+        <div class="title">
+          <h2>Is Frontend Mentor free?</h2>
+          <button class="toggle-btn">
+            <img src="assets/images/icon-plus.svg">
+          </button>
+        </div>
+        <p class="answer">Yes, Frontend Mentor offers both free and premium coding challenges, with the free option providing access to a range of projects suitable for all skill levels.</p>
+        <hr>
+      </div>
+
+      <div class="faq-item">
+        <div class="title">
+          <h2>Can I use Frontend Mentor projects in my portfolio?</h2>
+          <button class="toggle-btn">
+            <img src="assets/images/icon-plus.svg">
+          </button>
+        </div>
+        <p class="answer">Yes, you can use projects completed on Frontend Mentor in your portfolio. It's an excellentway to showcase your skills to potential employers!</p>
+        <hr>
+      </div>
+
+      <div class="faq-item">
+        <div class="title">
+          <h2>How can I get help if I'm stuck on a Frontend Mentor challenge?</h2>
+          <button class="toggle-btn">
+            <img src="assets/images/icon-plus.svg">
+          </button>
+        </div>
+        <p class="answer">The best place to get help is inside Frontend Mentor's Discord community. There's a help channel where you can ask questions and seek support from other community members.</p>
+        <hr>
+      </div>
+    </div>
+  </div>
+  
+  
+
+  
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="#">David Abdullayev</a>.
+  </div>
+
+
+  <script>
+    const buttons = document.querySelectorAll(".toggle-btn");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const faqItem = btn.closest(".faq-item");
+        const icon = btn.querySelector("img");
+
+        faqItem.classList.toggle("active");
+
+        if (faqItem.classList.contains("active")) {
+          icon.src = "assets/images/icon-minus.svg";
+        } else {
+          icon.src = "assets/images/icon-plus.svg";
+        }
+      });
+    });
+</script>
+
+</body>
+</html>
